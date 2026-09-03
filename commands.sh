@@ -5,5 +5,5 @@ gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'
 xdg-user-dirs-update
 mkdir -p ~/Pictures/Screenshots ~/Pictures/Wallpapers
 mkdir ~/Git ~/Code
+mv space.png ~/Pictures/Wallpapers/
 rm -rf .cache/.
-rm go

@@ -1,29 +1,43 @@
 {
     "height": 35,
     "layer": "top",
-    "modules-left": ["hyprland/workspaces", "hyprland/submap"], //, "hyprland/window"
-    "modules-center": ["clock"],
-    "modules-right": ["network" ,"bluetooth","group/volume","battery"],
+    "modules-left": ["group/menu","hyprland/workspaces", "hyprland/submap", "tray"], //, "hyprland/window"
+    "modules-center": ["group/cter"],
+    "modules-right": ["group/status"],
     "hyprland/window":
     {
         "max-length": 50
     },
 //###########################LEFT################
-
+    "hyprland/workspaces":
+    {
+        "persistent-workspaces":
+        {
+            "*":8
+        }
+    },
+    "tray":
+    {
+        "icon-size": 20,
+        "spacing": 8
+    },
 //###########################CENTER###############
     "clock":
     {
         "interval": 1,
-        "format": "{:%I:%M %p}",
-        "format-alt": "{:%I:%M:%S\n<span size='small'>%d/%m/%y}</span>"
+        "format": "{:%I:%M %p\n<span size='x-small'>%a %d %b</span>}",
+        "format-alt": "{:%I:%M:%S\n<span size='x-small'>%d/%m/%y}</span>"
     },
-
+    "custom/weather":
+    {
+        "format": " 26°"
+    },
 //###########################RINGHT###############
 
     "battery":
     {
 	    "interval": 60,
-	    "format": "{icon} {capacity}%",
+	    "format": "<span size='large'>{icon}</span> {capacity}%",
 	    "format-icons":
         {
 	    	"default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
@@ -32,35 +46,51 @@
     },
     "bluetooth":
     {
-        "interval": "1",
-	    "format": "",
-	    "format-disabled": "󰂲", // an empty format will hide the module
-	    "format-connected": " {num_connections}",
+        "interval": 1,
+	    "format": "<span size='large'></span>",
+	    "format-disabled": "", // an empty format will hide the module
+	    "format-connected": "<span size='large'>󰂱</span>",
 	    "tooltip-format": "{controller_alias}\t{controller_address}",
-	    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+	    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n{device_enumerate}",
+	    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+    "bluetooth#name":
+    {
+        "interval": 1,
+        "format": "",
+        "format-connected": "{device_alias}",
+        "format-disabled": "", // an empty format will hide the module
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n{device_enumerate}",
 	    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}"
     },
     "network":
     {
-	"format": "",
-	"format-wifi": "{icon} {essid}",
-	"format-ethernet": "",
-	"format-disconnected": "󰤭", //An empty format will hide the module.
-	"tooltip-format": "{ifname}",
-	"tooltip-format-wifi": "{essid} ({signalStrength}%) ",
-	"tooltip-format-ethernet": "{ifname} ",
-	"tooltip-format-disconnected": "Disconnected",
-	"max-length": 50,
-    "format-icons":
-        {
-	    	"default": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"]
-	    }
+        "interval": 1,
+	    "format": "",
+	    "format-wifi": "<span size='large'>{icon}</span>",
+	    "format-ethernet": "",
+	    "format-disconnected": "<span size='large'>󰤭</span>", //An empty format will hide the module.
+	    "tooltip-format": "{ifname}",
+	    "tooltip-format-wifi": "{essid} {frequency}GHz\n({signalStrength}%) ({signaldBm}) {bandwidthTotalBytes}\nMAC: {bssid}\nIP: {ipaddr}",
+	    "tooltip-format-ethernet": "{ifname} ",
+	    "tooltip-format-disconnected": "Disconnected",
+        "format-icons":
+            {
+	        	"default": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"]
+	        }
+    },
+    "network#name":
+    {
+        "interval": 1,
+        "format-wifi": "{essid}",
+        "tooltip-format-wifi": "{essid} {frequency}GHz\n({signalStrength}%) ({signaldBm}) {bandwidthTotalBytes}\nMAC: {bssid}\nIP: {ipaddr}"
     },
     "pulseaudio":
     {
-	"format": "{icon} {volume}%",
-	"format-bluetooth": "{icon} {volume}%",
-	"format-muted": "",
+	"format": "<span size='large'>{icon}</span> {volume}%",
+	"format-bluetooth": "<span size='large'>{icon}</span> {volume}%",
+	"format-muted": "<span size='large'></span>",
 	"format-icons":
     {
 		"default": ["","","", ""]
@@ -72,6 +102,25 @@
     "min": 0,
     "max": 100,
     "orientation": "horizontal"
+    },
+    "custom/search":
+    {
+        "format": "",
+        "on-click": "walker"
+    },
+    "custom/config":
+    {
+        "format": "",
+        "on-click": "kitty"
+    },
+    "group/cter":
+    {
+        "orientation": "horizontal",
+        "modules":
+        [
+            "clock",
+            "custom/weather"
+        ]
     },
 
     "group/volume":
@@ -87,6 +136,56 @@
         [
             "pulseaudio",
             "pulseaudio/slider"
+        ]
+    },
+    "group/nwork":
+    {
+        "orientation": "horizontal",
+        "drawer":
+        {
+            "transition-duration": 300,
+            "transition-left-on-right": false,
+            "click-to-reveal": false
+        },
+        "modules":
+        [
+            "network",
+            "network#name"
+        ]
+    },
+    "group/btooth":
+    {
+        "orientation": "horizontal",
+        "drawer":
+        {
+            "transition-duration": 300,
+            "transition-left-on-right": false,
+            "click-to-reveal": false
+        },
+        "modules":
+        [
+            "bluetooth",
+            "bluetooth#name"
+        ]
+    },
+    "group/status":
+    {
+        "orientation": "horizontal",
+        "modules":
+        [
+            "group/nwork",
+            "group/btooth",
+            "group/volume",
+            "battery"
+        ]
+    },
+    "group/menu":
+    {
+        "orientation": "horizontal",
+        "modules":
+        [
+            "custom/search",
+            "custom/config"
         ]
     }
     

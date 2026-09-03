@@ -1,62 +1,114 @@
 * {
   font-family: "JetBrainsMono Nerd Font Propo";
-  font-size: 12px;
+  font-size: 14px;
 }
 window#waybar
 {
-  background-color: gray;
+  background-color: transparent;
   color: #ffffff;
 }
 #workspaces
 {
-  padding: 2px 4px;
-  margin: 2px 0px 2px 2px;
-  background: rgba(0, 0, 0, 0.5);
-  border-radius: 8px;
-  color: white;
-  font-weight: 700
-}
-#clock
-{
-  padding: 0px 8px;
-  margin: 2px 0px 2px 0px;
-  background: rgba(0, 0, 0, 0.5);
-  border-radius: 8px;
-  color: white;
-  font-weight: 800
+  padding: 2px 6px;
+  margin: 5px 0px 0px 5px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 20px
 }
 #workspaces button
 {
-  padding: 0px 5px;
-  margin: 4px 4px 4px 2px;
-  background: green;
-  border-radius: 8px;
+  padding: 0px 6px;
+  margin: 6px 4px 6px 2px;
+  background: rgba(107, 107, 107, 0.3) ;
+  border-radius: 10px;
   color: white;
+}
+#workspaces button.empty
+{
+  background: transparent;
 }
 #workspaces button.active
 {
+  /*padding: 0px 15px;*/
   background: blue;
+    border-radius: 10px;
   color: black;
-  font-weight: 700;
+  font-weight: 800;
 }
-
 #workspaces button.urgent
 {
   background: red;
 }
 
-
-#battery,
-#network,
-#bluetooth,
-#volume
+#custom-search,
+#custom-config
+{
+  padding: 0px 10px;
+}
+#cter
+{
+  padding: 0px 10px;
+  margin: 5px 0px 0px 0px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 12px;
+  color: white;
+  font-weight: 700
+}
+#clock,
+#custom-clima
 {
   padding: 0px 8px;
-  margin: 6px 6px 6px 0px;
-  background: green;
+}
+#menu
+{
+  padding: 0px 5px;
+  margin: 5px 0px 0px 5px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 12px;
+  color: white;
+}
+#tray
+{
+  padding: 0px 10px;
+  margin: 5px 0px 0px 5px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 12px;
+}
+#status
+{
+  padding: 0px 0px 0px 0px;
+  margin: 5px 5px 0px 0px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 12px;
+}
+#battery,
+#network,
+#bluetooth.connected,
+#volume
+{
+  padding: 0px 10px;
+  margin: 6px;
+  background: blue;
   border-radius: 10px;
   color: white;
-  font-weight: 800
+  font-weight: 700
+}
+#battery
+{
+  margin: 6px 6px 6px 0px
+}
+#bluetooth.connected,
+#network
+{
+  margin: 6px 0px 6px 6px
+}
+#bluetooth
+{
+  padding: 0px 12px;
+  margin: 6px 0px 6px 6px;
+  background: blue;
+  border-radius: 10px;
 }
 #pulseaudio-slider slider
 {
@@ -79,5 +131,5 @@ window#waybar
 {
   min-width: 10px;
   border-radius: 5px;
-  background: red;
+  background: magenta;
 }

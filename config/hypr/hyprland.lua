@@ -96,12 +96,12 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 20,
+        gaps_out = 10,
 
         border_size = 2,
 
         col = {
-            active_border   = "rgba(cc0403ee)",
+            active_border   = { colors = {"rgba(0000ffee)", "rgba(ff00ffee)"}, angle = 45 },
             inactive_border = "rgba(595959aa)",
         },
 
@@ -115,11 +115,11 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 8,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
-        active_opacity   = 1.0,
+        active_opacity   = 0.95,
         inactive_opacity = 0.8,
 
         shadow = {
@@ -270,6 +270,8 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + ALT + Return", hl.dsp.exec_cmd(terminal .. " -e tmux"))
 hl.bind(mainMod .. " + CTRL + Return", hl.dsp.exec_cmd(terminal .. " -e btop"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("code"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("blueman-manager"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("discord"))
 
 hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + SHIFT + ALT + Return", hl.dsp.exec_cmd(browser .. " --private-window"))

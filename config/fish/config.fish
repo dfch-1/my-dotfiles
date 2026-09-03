@@ -9,6 +9,10 @@ clear
 alias start='start-hyprland'
 alias stop='exit'
 alias cal='calcurse'
+alias icat='kitten icat'
+alias wifi='./Code/wifi.sh'
+alias doom='./Games/doom/chocolate-doom -iwad /Games/doom/DOOM1.WAD'
+alias doom-config='./Games/doom/chocolate-setup'
 
 #abbr
 abbr ll 'ls -l'
@@ -18,11 +22,4 @@ if test "$XDG_CURRENT_DESKTOP" = "Hyprland"
     fastfetch
     alias df='duf'
     alias ls='lsd --group-directories-first'
-    alias doom='./Games/doom/chocolate-doom'
-    alias doom-config='./Games/doom/chocolate-setup'
-else
-    alias doom='cage -- ~/Games/doom/chocolate-doom'
-    alias doom-config='cage -- ~/Games/doom/chocolate-setup'
-    set_color green
-    echo ""
 end
