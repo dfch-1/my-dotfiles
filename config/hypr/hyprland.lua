@@ -285,6 +285,7 @@ hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(browser .. " https://translat
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(browser .. " https://www.nerdfonts.com/"))
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(browser .. " https://mail.google.com/"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd(browser .. " https://keep.google.com/"))
+hl.bind(mainMod .. " + SHIFT + K", hl.dsp.exec_cmd(browser .. " https://www.keybr.com/"))
 
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)

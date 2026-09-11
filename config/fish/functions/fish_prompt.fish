@@ -54,7 +54,7 @@ if test "$XDG_CURRENT_DESKTOP" = "Hyprland"
     echo -n " "
 
     if test $duration -gt 60000
-        echo -n (math round $duration / 60000) "m"
+        echo -n (math round $duration / 60000)"m"
     else
         echo -n (math round $duration / 1000)"s"
     end

@@ -6,15 +6,11 @@ cd ~
 clear
 
 #Alias
-alias start='start-hyprland'
-alias stop='exit'
+alias hypr='start-hyprland'
 alias cal='calcurse'
 alias icat='kitten icat'
 alias wifi='./Code/wifi.sh'
-alias doom='./Games/doom/chocolate-doom -iwad /Games/doom/DOOM1.WAD'
-alias doom-config='./Games/doom/chocolate-setup'
-
-#abbr
+#abbre
 abbr ll 'ls -l'
 abbr la 'ls -la'
 
