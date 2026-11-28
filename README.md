@@ -1,5 +1,5 @@
 estoy creado mis dotfiles para aprender logica
-aun no esta competo pero estoy creando una paleta de colores dark red
+aun no esta completo pero estoy creando una paleta de colores dark red
 
 drivers.sh
 Detecta hardware (GPU y CPU) e instala los drivers correspondientes.
